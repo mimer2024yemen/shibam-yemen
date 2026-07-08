@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://mimer2024yemen.github.io/shibam-yemen/sitemap.xml
+Sitemap: https://mimer2024yemen.github.io/shibam-yemen/news-sitemap.xml
