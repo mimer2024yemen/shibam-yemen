@@ -1,5 +1,5 @@
-export const SUPABASE_URL = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || 'https://pqtfipryditlsthdczkq.supabase.co';
-export const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBxdGZpcHJ5ZGl0bHN0aGRjemtxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2OTc4NzgsImV4cCI6MjA4OTI3Mzg3OH0.wdS_FIpMPlyQHbsi9f1Uxfd209cOmDgfOd24XpFD0PY';
+export const SUPABASE_URL = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || 'https://ecwrdujgwccbapcofjly.supabase.co';
+export const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjd3JkdWpnd2NjYmFwY29mamx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkzMjA3ODMsImV4cCI6MjEwNDg5Njc4M30.WjYMQie5KP1KWsGcxIFLDMZZ7qBvJUecVpv9AZPAuRg';
 
 const baseHeaders = {
   apikey: SUPABASE_ANON_KEY,
@@ -36,16 +36,4 @@ export async function fetchArticles({ select, order = 'published_at.desc', limit
   }
 
   return response.json();
-}
-
-export async function fetchSeoSettings() {
-  const response = await supabaseRest('site_settings', {
-    select: 'value,updated_at',
-    key: 'eq.seo',
-    limit: 1,
-  });
-
-  if (!response.ok) return null;
-  const rows = await response.json();
-  return rows?.[0] || null;
 }
